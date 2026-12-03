@@ -159,14 +159,14 @@ When you associate an ADFz Common Component connection with a profile, the conne
 **History Files nodes** contain the history files associated with a connection.
 
 - Pinned history files configured in `zfaultanalyzer.pinnedHistoryFiles` appear automatically.
-- Click the **Add History File** inline button or select the option from the context menu to provide
+- Click the **Add History File** inline button or select **Add History File** from the context menu to provide
   a data set name. This action opens the new history file and adds it to the tree view.
 
 **History File nodes** represent individual history files associated with the connection.
 
-- Click the **Open History File** inline button or select the option from the context menu to open
+- Click the **Open** inline button or select **Open** from the context menu to open
   the history file. If the file is already open, this action puts it into focus.
-- Click the **Remove History File** inline button or select the option from the context menu to remove
+- Click the **Remove** inline button or select **Remove** from the context menu to remove
   the history file from the **IBM Fault Analyzer** tree.
 
 #### Opening a history file from the Data Sets tree
@@ -253,6 +253,40 @@ Right-click a fault entry row to use the following actions:
 
 If a copy, move, or delete operation fails because the fault entry is locked, the extension can unlock
 the entry and retry the operation.
+
+### Filtering fault entries
+
+Click the search icon in a column heading to open its filter, enter a value or expression and select **Apply**.
+Use **Clear** instead to remove that column's filter value.
+
+Filters across columns are combined, so an entry must match all applied filters.
+Within a filter, separate alternatives with a semicolon (`;`). The entry must match at least one
+alternative.
+
+#### Text filters
+
+Text filters are case-insensitive and match the whole cell value.
+
+- `*` matches zero or more characters.
+- `%` matches zero or one character.
+
+For example, `*ABEND*` matches values containing `ABEND`, while `JOB*;STEP*` matches values starting
+with either `JOB` or `STEP`.
+
+#### Typed comparisons
+
+Some columns accept the `<`, `<=`, `>`, `>=`, `=`, and `!=` comparison operators.
+If you omit the operator, `=` is assumed.
+
+| Value type  | Accepted values                       | Example     |
+| ----------- | ------------------------------------- | ----------- |
+| Integer     | Unsigned decimal, 1-4 digits          | `=10;=12`   |
+| Hexadecimal | Hex digits, with optional `0x` prefix | `>=0xAF`    |
+| Date        | `yyyy/MM/dd`, `today`, or `today-N`   | `>=today-7` |
+| Time        | `hh`, `hh:mm`, or `hh:mm:ss`          | `>=17:30`   |
+
+For relative dates, `today-N` means `N` days before the current UTC date. Date comparisons apply
+to the whole calendar day. Times use a 24-hour clock, with one or two digits in each part.
 
 ### Opening fault reports
 
