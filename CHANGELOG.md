@@ -1,3 +1,45 @@
+# 17.1.126120116 - December 2026 (release)
+
+- 🎉 Added support for history file **Views** and improved column filtering.
+
+  Views display fault entries from multiple history files at once. Add a view data set to the **Views**
+  section in either the **Resources** tree in the IBM Fault Analyzer activity bar or the **IBM Fault
+  Analyzer** tree in the Zowe Explorer activity bar. Then open a member (the view name) to display its
+  entries, or use **Open View** from the Command Palette.
+
+  View-defined column layouts and initial fault entry selection criteria are applied automatically.
+  Additionally, column filters now support text patterns and typed comparisons for numeric, hexadecimal,
+  date, and time columns.
+
+  See the **Filtering fault entries** section in the extension's README for more details.
+
+- 🎉 Added initial support for the **Lookup** view.
+
+  You can now search a bundled dataset for ABEND codes, message codes, or other information.
+  User-defined messages are not yet searchable, but will be supported in a future update.
+
+- 🎉 Added support for saving resized history file column widths.
+
+  Saved widths are restored when reopening a history file. Double-clicking a column's resize handle will reset its width.
+  Note that column widths are shared between all history files.
+
+- 🎉 Added support for searching across tabs in the Fault Report view.
+
+  Pressing `CTRL+F` now opens a **Find** popup, where you can search for text throughout the entire fault report.
+
+- 🎉 Added editing support for the **User Name**, **User Title**, and **Lock Flag** values in the **Fault Entry Information** view.
+
+- 🎉 Introduced shareable links for history files and fault reports.
+
+  Copy history file links from the **Resources** tree in the IBM Fault Analyzer activity bar or the
+  **IBM Fault Analyzer** tree in the Zowe Explorer activity bar. Copy fault report links from a
+  fault entry's context menu in the history file view or from an open fault report's editor title bar.
+
+  Clicking a shared link opens the corresponding history file or fault report in VS Code.
+
+- 🐛 Fixed background and high-contrast outline issues in the **Fault Entry Information** view when the
+  view is moved to a different VS Code container or loses focus.
+
 # 17.1.26101408 - October 2026 (release)
 
 - 🎉 Added a dedicated **IBM Fault Analyzer** activity bar with a **Resources** tree to display
